@@ -6,9 +6,10 @@ export type Lang = "zh" | "en";
 
 const dir = path.join(process.cwd(), "content/projects");
 
-export const slugs = ["compressor", "vision", "rl"] as const;
+export const slugs = ["yaw", "flit", "digital-twin", "compressor", "vision", "rl"] as const;
 
 export function getProject(slug: string, lang: Lang) {
+  if (!slugs.some((allowed) => allowed === slug) || (lang !== "zh" && lang !== "en")) return null;
   const filePath = path.join(dir, `${slug}.${lang}.md`);
   if (!fs.existsSync(filePath)) return null;
 
